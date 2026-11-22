@@ -21,14 +21,6 @@
         url: "products/pannello-flessibile-di-alta-gamma-in-legno-270x110-cm.html"
       },
       {
-        handle: "macchina-da-stiro-automatica",
-        title: "Macchina da Stiro Automatica",
-        price: 29.90,
-        compareAtPrice: 66.90,
-        image: "/cdn/shop/files/4.2.webp@v=1768079447&width=352",
-        url: "products/macchina-da-stiro-automatica.html"
-      },
-      {
         handle: "pellicole-decorative-per-vetri-60-x-120-cm",
         title: "Pellicole Decorative per Vetri - 60 x 120 cm",
         price: 5.99,
@@ -36,14 +28,6 @@
         image: "/cdn/shop/files/BlueCanglang.webp@v=1782863466&width=352",
         url: "products/pellicole-decorative-per-vetri-60-x-120-cm.html"
       },
-      {
-        handle: "rotolo-adesivo-da-parete-effetto-marmo-120x300-cm-impermeabile-e-resistente-allacqua-spessore-2mm-adesione-forte-e-realistica",
-        title: "Pannelli in Marmo Flessibile 270 × 110 cm",
-        price: 5.00,
-        compareAtPrice: null,
-        image: "/cdn/shop/files/37-ROTOLO-ADESIVO-MARMO-300X120.jpg@v=1779816926&width=352",
-        url: "products/rotolo-adesivo-da-parete-effetto-marmo-120x300-cm-impermeabile-e-resistente-allacqua-spessore-2mm-adesione-forte-e-realistica.html"
-      }
     ],
     en: [
       {
@@ -55,14 +39,6 @@
         url: "products/premium-flexible-wood-panel-270x110-cm.html"
       },
       {
-        handle: "automatic-ironing-machine",
-        title: "Automatic Ironing Machine",
-        price: 25.42,
-        compareAtPrice: 56.87,
-        image: "/cdn/shop/files/4.2.webp@v=1768079447&width=352",
-        url: "products/automatic-ironing-machine.html"
-      },
-      {
         handle: "decorative-window-films-60x120-cm",
         title: "Decorative Window Films - 60 x 120 cm",
         price: 5.09,
@@ -70,14 +46,6 @@
         image: "/cdn/shop/files/BlueCanglang.webp@v=1782863466&width=352",
         url: "products/decorative-window-films-60x120-cm.html"
       },
-      {
-        handle: "marble-effect-wall-sticker-roll-120x300-cm-waterproof",
-        title: "Flexible Marble Panels 270 × 110 cm",
-        price: 4.25,
-        compareAtPrice: null,
-        image: "/cdn/shop/files/37-ROTOLO-ADESIVO-MARMO-300X120.jpg@v=1779816926&width=352",
-        url: "products/marble-effect-wall-sticker-roll-120x300-cm-waterproof.html"
-      }
     ],
     es: [
       {
@@ -89,14 +57,6 @@
         url: "products/panel-de-madera-flexible-premium-270x110-cm.html"
       },
       {
-        handle: "maquina-de-planchar-automatica",
-        title: "Máquina de Planchar Automática",
-        price: 29.90,
-        compareAtPrice: 66.90,
-        image: "/cdn/shop/files/4.2.webp@v=1768079447&width=352",
-        url: "products/maquina-de-planchar-automatica.html"
-      },
-      {
         handle: "laminas-decorativas-para-cristales-60x120-cm",
         title: "Láminas Decorativas para Cristales - 60 x 120 cm",
         price: 5.99,
@@ -104,14 +64,6 @@
         image: "/cdn/shop/files/BlueCanglang.webp@v=1782863466&width=352",
         url: "products/laminas-decorativas-para-cristales-60x120-cm.html"
       },
-      {
-        handle: "rollo-adhesivo-efecto-marmol-120x300-cm-impermeable",
-        title: "Paneles de Mármol Flexible 270 × 110 cm",
-        price: 5.00,
-        compareAtPrice: null,
-        image: "/cdn/shop/files/37-ROTOLO-ADESIVO-MARMO-300X120.jpg@v=1779816926&width=352",
-        url: "products/rollo-adhesivo-efecto-marmol-120x300-cm-impermeable.html"
-      }
     ],
     pt: [
       {
@@ -123,14 +75,6 @@
         url: "products/painel-de-madeira-flexivel-premium-270x110-cm.html"
       },
       {
-        handle: "maquina-de-engomar-automatica",
-        title: "Máquina de Engomar Automática",
-        price: 29.90,
-        compareAtPrice: 66.90,
-        image: "/cdn/shop/files/4.2.webp@v=1768079447&width=352",
-        url: "products/maquina-de-engomar-automatica.html"
-      },
-      {
         handle: "peliculas-decorativas-para-vidros-60x120-cm",
         title: "Películas Decorativas para Vidros - 60 x 120 cm",
         price: 5.99,
@@ -138,24 +82,26 @@
         image: "/cdn/shop/files/BlueCanglang.webp@v=1782863466&width=352",
         url: "products/peliculas-decorativas-para-vidros-60x120-cm.html"
       },
-      {
-        handle: "rolo-adesivo-efeito-marmore-120x300-cm-impermeavel",
-        title: "Painéis de Mármore Flexível 270 × 110 cm",
-        price: 5.00,
-        compareAtPrice: null,
-        image: "/cdn/shop/files/37-ROTOLO-ADESIVO-MARMO-300X120.jpg@v=1779816926&width=352",
-        url: "products/rolo-adesivo-efeito-marmore-120x300-cm-impermeavel.html"
-      }
     ]
   };
 
   var PRODUCTS = PRODUCTS_BY_LOCALE[LOCALE];
 
+  /* Produtos ocultos (ver api/_catalog.js) saem do catálogo; itens deles que
+     ainda estejam no carrinho guardado de algum visitante são descartados. */
+  function isSellable(item) {
+    var handle = item && (item.handle || String(item.id || "").split("::")[0]);
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      if (PRODUCTS[i].handle === handle) return true;
+    }
+    return false;
+  }
+
   function getCart() {
     try {
       var raw = window.localStorage.getItem(CART_KEY);
       var cart = raw ? JSON.parse(raw) : [];
-      return Array.isArray(cart) ? cart : [];
+      return Array.isArray(cart) ? cart.filter(isSellable) : [];
     } catch (e) {
       return [];
     }
