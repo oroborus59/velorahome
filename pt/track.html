@@ -5,7 +5,8 @@
 >
   <head>
 
-    <!-- TikTok Pixel Code Start -->
+    <script src="../consent.js"></script>
+<!-- TikTok Pixel Code Start -->
 <script async crossorigin fetchpriority="high" src="../cdn/shopifycloud/importmap-polyfill/es-modules-shim.2.4.0.js"></script>
 <script>
   window.tikTokPixelId = "DBV61E3C77U2GJI1E8C0";
@@ -38,8 +39,12 @@
       firstScript.parentNode.insertBefore(script, firstScript);
     };
   }(window, document, "ttq");
-  ttq.load(window.tikTokPixelId);
-  ttq.page();
+  if (window.VeloraConsent) {
+    VeloraConsent.whenGranted(function () {
+      ttq.load(window.tikTokPixelId);
+      ttq.page();
+    });
+  }
 </script>
 <!-- TikTok Pixel Code End -->
     
@@ -75,7 +80,7 @@
 >
 <meta
   property="og:url"
-  content="https://velora-home.site/track"
+  content="https://www.veloahome.online/pt/track.html"
 >
 <meta
   property="og:title"
@@ -88,10 +93,16 @@
 <meta
   property="og:description"
   content="Velora Home"
-><meta
+><meta property="og:image" content="https://www.veloahome.online/og/default.jpg">
+<meta property="og:image:secure_url" content="https://www.veloahome.online/og/default.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta
   name="twitter:card"
   content="summary_large_image"
 >
+<meta name="twitter:image" content="https://www.veloahome.online/og/default.jpg">
 <meta
   name="twitter:title"
   content="Acompanhe a sua encomenda"
@@ -107,7 +118,7 @@
 
 <link
   rel="canonical"
-  href="track.html"
+  href="https://www.veloahome.online/pt/track.html"
 >
 
 
@@ -1390,9 +1401,9 @@
     "@type": "Organization",
     "name": "Velora Home",
     
-      "logo": "https:\/\/velora-home.site\/cdn\/shop\/files\/velora_logo.png?v=1784760651\u0026width=500",
+      "logo": "https:\/\/www.veloahome.online\/cdn\/shop\/files\/velora_logo.webp@height=234\u0026v=1784760651",
     
-    "url": "https:\/\/velora-home.site"
+    "url": "https:\/\/www.veloahome.online"
   }
 </script>
 
@@ -1814,7 +1825,7 @@
 >
   
 <p>
-        Já tem conta? <a href="https://velora-home.site/customer_authentication/redirect?locale=pt&region_country=PT">Inicie sessão</a> para um checkout mais rápido.
+        Já tem conta? <a href="https://www.veloahome.online/customer_authentication/redirect?locale=pt&region_country=PT">Inicie sessão</a> para um checkout mais rápido.
       </p><a
       class="button cart-items__empty-button"
       href="collections/all.html"
@@ -2412,6 +2423,14 @@
     &copy; 2026
     <a href="index.html" title="">Velora Home</a></span>
 </div>
+<nav class="velora-footer-legal" aria-label="Informações legais" style="display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.75rem;line-height:1.5;margin-top:10px;">
+<a href="contacto.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Contacto</a>
+<a href="politica-de-envio.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Política de envio</a>
+<a href="politica-de-devolucoes.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Devoluções e reembolsos</a>
+<a href="termos-e-condicoes.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Termos e condições</a>
+<a href="politica-de-privacidade.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Política de privacidade</a>
+<a href="#" data-cookie-settings style="color:inherit;text-decoration:underline;text-underline-offset:2px">Preferências de cookies</a>
+</nav>
 
 
 
@@ -2462,7 +2481,7 @@
       role="search"
       aria-label="Pesquisa"
     >
-      <form action="https://velora-home.site/search" method="get" role="search" class="predictive-search-form" ref="form" on:keydown="/onSearchKeyDown" data-root-prefix="" onsubmit="return VeloraCart.handleSearchSubmit(event, this)">
+      <form action="https://www.veloahome.online/search" method="get" role="search" class="predictive-search-form" ref="form" on:keydown="/onSearchKeyDown" data-root-prefix="" onsubmit="return VeloraCart.handleSearchSubmit(event, this)">
         <div
           class="predictive-search-form__header"
         >
@@ -2576,7 +2595,7 @@
           
 <product-card-link
     data-product-id="15611382858053"
-    data-featured-media-url="//velora-home.site/cdn/shop/files/N-OAK-LIGHT_8335bf77-ad28-457d-937a-796529edc282.png?v=1767622252&width=500"
+    data-featured-media-url="//www.veloahome.online/cdn/shop/files/N-OAK-LIGHT_8335bf77-ad28-457d-937a-796529edc282.webp@v=1767622252&width=352"
     data-product-transition="true"
   ><div
   class="resource-card"

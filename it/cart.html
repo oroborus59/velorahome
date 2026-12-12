@@ -2,8 +2,10 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Il mio carrello – Velora Home</title>
+<script src="../consent.js"></script>
 <!-- TikTok Pixel Code Start -->
 <script>
   window.tikTokPixelId = "DBV61E3C77U2GJI1E8C0";
@@ -36,8 +38,12 @@
       firstScript.parentNode.insertBefore(script, firstScript);
     };
   }(window, document, "ttq");
-  ttq.load(window.tikTokPixelId);
-  ttq.page();
+  if (window.VeloraConsent) {
+    VeloraConsent.whenGranted(function () {
+      ttq.load(window.tikTokPixelId);
+      ttq.page();
+    });
+  }
 </script>
 <!-- TikTok Pixel Code End -->
 <style>
@@ -277,6 +283,14 @@
     <div class="upsell-grid" id="upsell-root"></div>
   </section>
 </main>
+<nav class="velora-footer-legal" aria-label="Informazioni legali" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;font-size:.75rem;line-height:1.5;padding:24px 16px 32px;opacity:.85;">
+<a href="contatti.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Contatti</a>
+<a href="politica-di-spedizione.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Politica di spedizione</a>
+<a href="politica-di-reso.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Resi e rimborsi</a>
+<a href="termini-e-condizioni.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Termini e condizioni</a>
+<a href="informativa-sulla-privacy.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">Informativa sulla privacy</a>
+<a href="#" data-cookie-settings style="color:inherit;text-decoration:underline;text-underline-offset:2px">Preferenze cookie</a>
+</nav>
 
 <script>window.SITE_LOCALE = "it";</script><script src="../cart.js"></script>
 <script>
