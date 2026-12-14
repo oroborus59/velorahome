@@ -182,7 +182,7 @@
    * Paste the numeric pixel ID below; while it is empty nothing is loaded.
    * fbq() calls are queued from the start and only sent once the visitor accepts.
    */
-  var META_PIXEL_ID = "2283596095705150";
+  var META_PIXEL_ID = "1887149092641722";
 
   function setupMetaPixel(id) {
     if (window.fbq) return;
