@@ -177,6 +177,36 @@
     open: show
   };
 
+  /*
+   * Meta (Facebook / Instagram) pixel: one pixel for every country.
+   * Paste the numeric pixel ID below; while it is empty nothing is loaded.
+   * fbq() calls are queued from the start and only sent once the visitor accepts.
+   */
+  var META_PIXEL_ID = "2283596095705150";
+
+  function setupMetaPixel(id) {
+    if (window.fbq) return;
+    var fbq = window.fbq = function () {
+      if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+      else fbq.queue.push(arguments);
+    };
+    if (!window._fbq) window._fbq = fbq;
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = "2.0";
+    fbq.queue = [];
+    fbq("init", id);
+    fbq("track", "PageView");
+    window.VeloraConsent.whenGranted(function () {
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://connect.facebook.net/en_US/fbevents.js";
+      document.head.appendChild(s);
+    });
+  }
+
+  if (META_PIXEL_ID) setupMetaPixel(META_PIXEL_ID);
+
   function init() {
     if (read() === null) show();
     document.addEventListener("click", function (ev) {

@@ -115,13 +115,56 @@
     }
   }
 
-  /* Invia un evento al Pixel TikTok (via Utmify), se disponibile. Non blocca mai il resto del sito. */
-  function trackTikTok(eventName, params) {
+  /* Traduce i parametri dell'evento (formato TikTok) nel formato del Pixel Meta. */
+  function toMetaParams(params) {
+    var contents = (params && params.contents) || [];
+    return {
+      content_type: "product",
+      content_ids: contents.map(function (c) { return c.content_id; }),
+      contents: contents.map(function (c) { return { id: c.content_id, quantity: c.quantity, item_price: c.price }; }),
+      content_name: contents.map(function (c) { return c.content_name; }).join(", "),
+      num_items: contents.reduce(function (n, c) { return n + (c.quantity || 0); }, 0),
+      value: params.value,
+      currency: params.currency
+    };
+  }
+
+  /* Invia un evento ai pixel TikTok e Meta, se disponibili. Non blocca mai il resto del sito.
+     I nomi (ViewContent, AddToCart, InitiateCheckout, Purchase) sono gli stessi sulle due piattaforme. */
+  function trackEvent(eventName, params, eventId) {
     try {
       if (window.ttq && typeof window.ttq.track === "function") {
         window.ttq.track(eventName, params);
       }
     } catch (e) { /* pixel non disponibile, ignora */ }
+    try {
+      if (typeof window.fbq === "function") {
+        if (eventId) window.fbq("track", eventName, toMetaParams(params), { eventID: eventId });
+        else window.fbq("track", eventName, toMetaParams(params));
+      }
+    } catch (e) { /* pixel non disponibile, ignora */ }
+  }
+
+  /* Pagina di conferma: invia Purchase una sola volta per ordine, anche se la pagina viene ricaricata. */
+  function trackPurchase(order, sessionId) {
+    var sentKey = "velora_purchase_sent_" + sessionId;
+    try { if (window.localStorage.getItem(sentKey)) return; } catch (e) { /* ignora */ }
+    try {
+      if (order.identity && window.ttq) window.ttq.identify(order.identity);
+    } catch (e) { /* il pixel non deve mai rompere la pagina */ }
+    trackEvent("Purchase", {
+      contents: (order.items || []).map(function (i) {
+        return { content_id: i.id || i.name, content_type: "product", content_name: i.name, quantity: i.quantity, price: i.quantity ? i.amount / i.quantity : i.amount };
+      }),
+      value: order.value,
+      currency: order.currency || CURRENCY
+    }, sessionId);
+    // Senza consenso l'evento resta in coda e non è stato inviato: non segnarlo come inviato.
+    try {
+      if (window.VeloraConsent && window.VeloraConsent.status() === "granted") {
+        window.localStorage.setItem(sentKey, "1");
+      }
+    } catch (e) { /* ignora */ }
   }
 
   function addToCart(item) {
@@ -140,7 +183,7 @@
     }
     saveCart(cart);
 
-    trackTikTok("AddToCart", {
+    trackEvent("AddToCart", {
       contents: [{
         content_id: item.handle || item.id,
         content_type: "product",
@@ -310,7 +353,7 @@
       checkoutValue += unitPrice * i.qty;
       return { content_id: i.handle, content_type: "product", content_name: i.title, quantity: i.qty, price: unitPrice };
     });
-    trackTikTok("InitiateCheckout", {
+    trackEvent("InitiateCheckout", {
       contents: checkoutContents,
       value: checkoutValue,
       currency: CURRENCY
@@ -454,7 +497,7 @@
     var btn = document.querySelector(".acquista-ora-button[data-product-id]");
     if (!btn) return;
     var price = parseFloat(btn.getAttribute("data-product-price"));
-    trackTikTok("ViewContent", {
+    trackEvent("ViewContent", {
       contents: [{
         content_id: btn.getAttribute("data-product-id"),
         content_type: "product",
@@ -506,7 +549,8 @@
     formatPrice: formatPrice,
     addFromProductPage: addFromProductPage,
     handleSearchSubmit: handleSearchSubmit,
-    trackTikTok: trackTikTok,
+    trackEvent: trackEvent,
+    trackPurchase: trackPurchase,
     getTrackingParams: getTrackingParams,
     startStripeCheckout: startStripeCheckout,
     getCheckoutItems: getCheckoutItems,

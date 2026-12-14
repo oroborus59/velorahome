@@ -485,7 +485,7 @@
   } else {
     renderSummary();
     showForm();
-    cart.trackTikTok("InitiateCheckout", {
+    cart.trackEvent("InitiateCheckout", {
       contents: items.map(function (i) {
         return { content_id: i.handle, content_type: "product", content_name: i.title, quantity: i.qty };
       }),
